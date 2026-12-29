@@ -21,7 +21,6 @@ const Dashboard = () => {
             try {
                 const res = await axios.post('/api/auth/program-card');
                 setProgramcard(res.data);
-                // console.log(res)
             } catch (error) {
                 console.error('Fetching user data failed');
                 navigate('/login');
@@ -32,7 +31,6 @@ const Dashboard = () => {
         fetchUser()
         fetchCard()
     }, [navigate]);
-    console.log(programcard)
 
     const handleLogout = async () => {
         try {
@@ -81,8 +79,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-
-
-{/* <h1>Dashboard</h1>
-<p>Welcome, {user.username}</p>
-<button onClick={handleLogout}>Logout</button> */}

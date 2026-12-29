@@ -13,15 +13,12 @@ const Carddetail = () => {
       
         let fetchcarddetail = async()=>{
             let {data} =await axios.post(`/api/auth/program-card/${cardid}`)
-            setUser(data.user)
+            setUser(data.user || {})
             setCarddetail(data.card)
         }
         fetchcarddetail()
 
-    }, [])
-    console.log("card",carddetail)
-    console.log("user",user)
-    
+    }, [cardid])
 
     return (
     <div className='w-[100%] h-[100vh] bg-zinc-800 flex items-center justify-between flex-col'>    
@@ -33,7 +30,7 @@ const Carddetail = () => {
             <div className='flex items-center '>
 
             
-            <div className='w-[58vw] h-[90Vh] flex justify-start items-center'>
+            <div className='w-[58vw] h-[90vh] flex justify-start items-center'>
                 <div className=' flex flex-col gap-y-5'>
                     <h1 className='text-2xl font-bold text-zinc-100'>{carddetail.title}</h1>
                     <p className='text-xl font-semibold text-zinc-100'>{carddetail.description}</p>

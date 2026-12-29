@@ -1,8 +1,10 @@
 const User = require('../models/User');
-// const bcrypt = require('bcryptjs');
 const passport = require('passport');
 
-let programcards = [
+// never send the password hash to the browser
+const publicUser = ({ id, username, email }) => ({ id, username, email });
+
+const programcards = [
     {
         id:'1',
         poster:"https://imgs.search.brave.com/FN6dd6xaUvMb7yVRniOZ4qi72XIe-3BcpKiSEH-p1uY/rs:fit:860:0:0/g:ce/aHR0cHM6Ly9maWxl/cy5yZWFscHl0aG9u/LmNvbS9tZWRpYS9y/ZWFscHl0aG9uLWxv/Z28uNjU1ZGEwODFi/ZGYxLnBuZw",
@@ -60,12 +62,11 @@ exports.register = async (req, res) => {
 // Login user
 exports.login = (req, res, next) => {
     passport.authenticate('local', (err, user, info) => {
-        if (err) throw err;
+        if (err) return next(err);
         if (!user) return res.status(400).json({ msg: 'Invalid credentials' });
         req.logIn(user, (err) => {
-            if (err) throw err;
-            console.log(user)
-            res.json({ msg: 'Logged in successfully', user });
+            if (err) return next(err);
+            res.json({ msg: 'Logged in successfully', user: publicUser(user) });
         });
     })(req, res, next);
 };
@@ -83,7 +84,7 @@ exports.getUser = (req, res) => {
     if (!req.user) {
         return res.status(401).json({ msg: 'No user authenticated' });
     }
-    res.json(req.user);
+    res.json(publicUser(req.user));
 };
 // Get program card
 exports.programCards = (req, res) => {
@@ -92,6 +93,7 @@ exports.programCards = (req, res) => {
 };
 
 exports.carddetail = (req,res)=>{
-    let card = programcards[req.params.id-1]
-    res.json({card,user:req.user})
+    const card = programcards.find((c) => c.id === req.params.id)
+    if (!card) return res.status(404).json({ msg: 'Course not found' })
+    res.json({ card, user: req.user ? publicUser(req.user) : null })
 }

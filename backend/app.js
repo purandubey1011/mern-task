@@ -17,13 +17,13 @@ connectDB();
 require('./config/passport')(passport);
 
 // Middleware
-app.use(cors({credentials:true,origin:true})); 
+app.use(cors({ credentials: true, origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(bodyParser.json());
 
 app.use(session({
-    secret: 'secret',
-    resave: true,
-    saveUninitialized: true,
+    secret: process.env.SESSION_SECRET || 'dev-only-secret',
+    resave: false,
+    saveUninitialized: false,
 }));
 app.use(passport.initialize());
 app.use(passport.session());

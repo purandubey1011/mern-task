@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import axios from '../utils/axios';
 import { Link, useNavigate } from 'react-router-dom';
 
 const Register = () => {
     const [username, setUsername] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://localhost:5000/api/auth/register', { username, email, password });
+            await axios.post('/api/auth/register', { username, email, password });
             navigate('/login');
         } catch (error) {
-            console.error('Registration failed');
+            setError(error.response?.data?.msg || 'Registration failed');
         }
     };
 
@@ -35,8 +36,9 @@ const Register = () => {
                     <input className='bg-transparent outline-none border-2 text-white rounded-md py-2 px-10' type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </div>
                 <button className='text-zinc-100 bg-zinc-700 py-4 text-lg font-semibold' type="submit">Register</button>
+                {error && <p className='text-red-200 mt-3'>{error}</p>}
             </form>
-            <div className='text-zinc-100 flex gap-x-3 items-center'>Already have an account ?<Link className='underline text-xl font-bold text-blue-800' to='/login'>login</Link></div>
+            <div className='text-zinc-100 flex gap-x-3 items-center'>Already have an account ?<Link className='underline text-xl font-bold text-blue-800' to='/login'>Login</Link></div>
         </div>
     );
 };
